@@ -3,13 +3,13 @@
 ## Needed functionality
 
 * Login with inserted smartcard on lightdm or gdm.
-* Lock screen when card is removed or when idle for x minutes.
+* Lock screen when card is removed or when idle for x minutes (gnome only?).
 * Unlock screen with inserted card and pin.
+* Support pinpad readers (not available with sssd yet?).
 
 ## Register your PKCS #11 module in /etc/pki/nssdb/
 
-    modutil -dbdir /etc/pki/nssdb -add "p11kit PKCS #11 Module" -libfile "/usr/lib/
-p11-kit-proxy.so
+    modutil -dbdir /etc/pki/nssdb -add "p11kit PKCS #11 Module" -libfile "/usr/lib/p11-kit-proxy.so
     chmod 644 /etc/pki/nssdb/*
 
 ## sssd
@@ -61,11 +61,16 @@ p11-kit-proxy.so
     enable-password-authentication=false
     enable-fingerprint-authentication=false
     enable-smartcard-authentication=true
-    
+
+ /etc/dconf/db/local.d/00-lock-on-sc-removal:
+   
     [org/gnome/settings-daemon/peripherials/smartcard]
     removal-action='lock-screen'
 
-/etc/dconf/db/gdm.d/locks/00-login-screen-locks:
+/etc/dconf/db/gdm.d/locks/00-login-screen:
 
     /org/gnome/login-screen
+
+/etc/dconf/db/local.d/locks/00-lock-on-sc-removal:
+
     /org/gnome/settings-daemon/peripherials/smartcard
