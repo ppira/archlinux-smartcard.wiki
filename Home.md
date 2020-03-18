@@ -7,7 +7,7 @@
 * Unlock screen with inserted card and pin.
 * Support pinpad readers (not available with sssd yet?).
 
-System authentication is done via sssd and pam name "gdm-smartcard". pam_pkcs11 is obsolete according to RedHat. gdm is used for system login. gsd-smartcard monitors the card reader(s) for card events and locks the screen when card is removed. gdm is then used for locking the screen and it will unlock the screen via the pam name "gnome-screensaver".
+System authentication is done via sssd. pam_pkcs11 is obsolete according to RedHat. gdm is used for system login with pam name "gdm-smartcard". gsd-smartcard monitors the card reader(s) for card events and locks the screen when card is removed. gdm is then used for locking the screen and it will unlock the screen via the pam name "gnome-screensaver".
 
 ## Register your PKCS #11 module with the system nssdb
 
