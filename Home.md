@@ -6,6 +6,12 @@
 * Lock screen when card is removed or when idle for x minutes.
 * Unlock screen with inserted card and pin.
 
+## Register your PKCS #11 module in /etc/pki/nssdb/
+
+    modutil -dbdir /etc/pki/nssdb -add "p11kit PKCS #11 Module" -libfile "/usr/lib/
+p11-kit-proxy.so
+    chmod 644 /etc/pki/nssdb/*
+
 ## sssd
 
 /etc/sssd/sssd.conf:
