@@ -1,4 +1,4 @@
-# Configuring smartcard login on ArchLinux
+# Configuring local smartcard login on ArchLinux
 
 ## Needed functionality
 
