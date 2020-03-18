@@ -1,5 +1,11 @@
 # Configuring smartcard login on ArchLinux
 
+## Needed functionality
+
+* Login with inserted smartcard on lightdm or gdm.
+* Lock screen when card is removed or when idle for x minutes.
+* Unlock screen with inserted card and pin.
+
 ## sssd
 
 /etc/sssd/sssd.conf:
