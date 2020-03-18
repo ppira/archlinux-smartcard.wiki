@@ -13,6 +13,8 @@ System authentication is done via sssd. pam_pkcs11 is obsolete according to RedH
 
 Make sure your PKCS #11 module is registered with p11kit by verifying that it installs a .module file in /usr/share/p11-kit/modules/.
 
+Then add p11-kit-proxy.so as a PKCS #11 module to /etc/pki/nssdb/:
+
     modutil -dbdir /etc/pki/nssdb -add "p11kit PKCS #11 Module" -libfile "/usr/lib/p11-kit-proxy.so
     chmod 644 /etc/pki/nssdb/*
 
