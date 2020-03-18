@@ -7,7 +7,9 @@
 * Unlock screen with inserted card and pin.
 * Support pinpad readers (not available with sssd yet?).
 
-## Register your PKCS #11 module in /etc/pki/nssdb/
+## Register your PKCS #11 module with the system nssdb
+
+Make sure your PKCS #11 module is registered with p11kit by verifying that it installs a .module file in /usr/share/p11-kit/modules/.
 
     modutil -dbdir /etc/pki/nssdb -add "p11kit PKCS #11 Module" -libfile "/usr/lib/p11-kit-proxy.so
     chmod 644 /etc/pki/nssdb/*
