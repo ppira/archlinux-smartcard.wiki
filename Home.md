@@ -2,9 +2,10 @@
 
 ## sssd
 
-`/etc/sssd/sssd.conf:
-[sssd]
-domains=files
+/etc/sssd/sssd.conf:
+
+`[sssd]`
+`domains=files`
 config_file_version=2
 services=nss,pam
 certificate_verification=no_verification
