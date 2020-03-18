@@ -25,3 +25,35 @@
     debug_level=6`
 
 ## pam
+
+/etc/pam.d/gdm-smartcard:
+
+    auth  required pam_sss.so  require_cert_auth
+
+/etc/pam.d/system-auth:
+
+    auth  required pam_sss.so  require_cert_auth
+
+## dconf
+
+/etc/dconf/profile/gdm:
+
+    user-db:user
+    systemd-db:gdm
+    file-db:/usr/share/gdm/greeter-dconf-defaults
+
+/etc/dconf/db/gdm.d/00-login-screen:
+
+    [org/gnome/login-screen]
+    disable-user-list=true
+    enable-password-authentication=false
+    enable-fingerprint-authentication=false
+    enable-smartcard-authentication=true
+    
+    [org/gnome/settings-daemon/peripherials/smartcard]
+    removal-action='lock-screen'
+
+/etc/dconf/db/gdm.d/locks/00-login-screen-locks:
+
+    /org/gnome/login-screen
+    /org/gnome/settings-daemon/peripherials/smartcard
