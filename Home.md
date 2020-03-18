@@ -13,7 +13,7 @@
     
     [pam]
     pam_cert-auth=True
-    pam_p11_allowed_services=+lightdm
+    pam_p11_allowed_services=+lightdm, +xfce4-screensaver
     debug_level=6
     
     [domain/files]
