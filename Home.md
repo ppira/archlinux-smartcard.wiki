@@ -3,9 +3,9 @@
 ## Needed functionality
 
 * Login with inserted smartcard on lightdm or gdm.
-* Lock screen when card is removed or when idle for x minutes (gnome only?).
+* Lock screen when card is removed or when idle for x minutes (gnome only probably).
 * Unlock screen with inserted card and pin.
-* Support pinpad readers (not available with sssd yet?).
+* Support pinpad readers (have not got it working without prompting for pin on screen also).
 
 System authentication is done via sssd. pam_pkcs11 is obsolete according to RedHat. gdm is used for system login with pam name "gdm-smartcard". gsd-smartcard monitors the card reader(s) for card events and locks the screen when card is removed. gdm is then used for locking the screen and it will unlock the screen via the pam name "gnome-screensaver".
 
